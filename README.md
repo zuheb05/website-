@@ -162,3 +162,275 @@ Experience silent cooling with luxury.
 
 </body>
 </html>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f5f7;
+    color:#1d1d1f;
+    overflow-x:hidden;
+}
+
+/* Header */
+header{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#0071e3;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#1d1d1f;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#0071e3;
+}
+
+.icons{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.icons input{
+    padding:10px 15px;
+    border:none;
+    border-radius:25px;
+    outline:none;
+    background:#fff;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.icons button{
+    padding:10px 15px;
+    border:none;
+    border-radius:50%;
+    background:#0071e3;
+    color:#fff;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.icons button:hover{
+    transform:scale(1.1);
+}
+
+/* Hero */
+.hero{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:120px 8% 60px;
+    gap:40px;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h1{
+    font-size:64px;
+    font-weight:700;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:18px;
+    color:#555;
+    margin-bottom:30px;
+    max-width:500px;
+}
+
+.hero-text button{
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    background:#0071e3;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-text button:hover{
+    background:#005bb5;
+    transform:translateY(-3px);
+}
+
+.hero-image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:550px;
+    border-radius:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+/* Products */
+.products{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.products h2{
+    font-size:42px;
+    margin-bottom:50px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#fff;
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#666;
+    margin-bottom:10px;
+}
+
+.card h4{
+    font-size:22px;
+    color:#0071e3;
+    margin-bottom:20px;
+}
+
+.card button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#0071e3;
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card button:hover{
+    background:#005bb5;
+}
+
+/* Features */
+.features{
+    padding:80px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.feature{
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.feature h3{
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+/* Footer */
+footer{
+    background:#1d1d1f;
+    color:#fff;
+    text-align:center;
+    padding:40px 20px;
+}
+
+footer h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-text h1{
+        font-size:48px;
+    }
+
+    nav ul{
+        display:none;
+    }
+}
+
+@media(max-width:600px){
+    .hero-text h1{
+        font-size:38px;
+    }
+
+    .products h2{
+        font-size:32px;
+    }
+
+    header{
+        padding:15px 5%;
+    }
+}
