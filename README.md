@@ -434,3 +434,87 @@ footer h2{
         padding:15px 5%;
     }
 }
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// Header shadow on scroll
+const header = document.querySelector('header');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+    } else {
+        header.style.boxShadow = 'none';
+    }
+});
+
+// Add to Cart functionality
+const cartButtons = document.querySelectorAll('.card button');
+let cartCount = 0;
+
+cartButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        cartCount++;
+
+        // Change cart icon text
+        document.querySelector('.icons button').innerHTML = `🛒 ${cartCount}`;
+
+        // Button feedback
+        button.textContent = 'Added!';
+        button.style.background = '#34c759';
+
+        setTimeout(() => {
+            button.textContent = 'Add to Cart';
+            button.style.background = '#0071e3';
+        }, 1500);
+    });
+});
+
+// Search functionality
+const searchInput = document.querySelector('.icons input');
+const cards = document.querySelectorAll('.card');
+
+searchInput.addEventListener('keyup', () => {
+    const searchValue = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+        const productName = card.querySelector('h3').textContent.toLowerCase();
+
+        if (productName.includes(searchValue)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});
+
+// Fade-in animation on scroll
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, {
+    threshold: 0.1
+});
+
+document.querySelectorAll('.card, .feature').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'all 0.6s ease';
+    observer.observe(el);
+});
